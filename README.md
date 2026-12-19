@@ -14,3 +14,4 @@ Il mio primo tool OSINT in Python, fatto in Termux.
 python tool.py
 
 Fatto per imparare. Usare solo su se stessi e sulla propria rete.
+7. Info sito - IP, nome inverso, server

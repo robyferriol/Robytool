@@ -15,7 +15,7 @@ def banner():
  | |_) | | | |  _ \\ V /
  |  _ <| |_| | |_) || |
  |_| \_\\___/|____/ |_|
-      T O O L   v1.3
+      T O O L   v1.4
     """ + RESET)
 
 def radar():
@@ -127,6 +127,28 @@ def rete():
         else:
             print(ip)
 
+def info_sito():
+    sito = input("Che sito vuoi controllare? ")
+    try:
+        ip = socket.gethostbyname(sito)
+        print("IP: " + ip)
+    except:
+        print(ROSSO + "Sito non trovato" + RESET)
+        return
+    try:
+        print("Nome inverso: " + socket.gethostbyaddr(ip)[0])
+    except:
+        print("Nome inverso: nessuno")
+    try:
+        req = urllib.request.Request("https://" + sito, headers={"User-Agent": "Mozilla/5.0"})
+        r = urllib.request.urlopen(req, timeout=5)
+        print(VERDE + "Codice risposta: " + str(r.status) + RESET)
+        print("Server: " + str(r.headers.get("Server")))
+        print("Tipo contenuto: " + str(r.headers.get("Content-Type")))
+    except Exception as e:
+        print(ROSSO + "Errore HTTP: " + str(e) + RESET)
+
+
 banner()
 
 while True:
@@ -137,7 +159,8 @@ while True:
     print("4. Controllo porte")
     print("5. Mio IP")
     print("6. Dispositivi sul mio WiFi")
-    print("7. Esci")
+    print("7. Info sito")
+    print("8. Esci")
     scelta = input("Scegli: ")
     if scelta == "1":
         radar()
@@ -152,6 +175,8 @@ while True:
     elif scelta == "6":
         rete()
     elif scelta == "7":
+        info_sito()
+    elif scelta == "8":
         print("Chiuso.")
         break
     else:
