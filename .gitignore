@@ -1,0 +1,4 @@
+*.txt
+pandas.py
+__pycache__/
+risultati_sherlock/
